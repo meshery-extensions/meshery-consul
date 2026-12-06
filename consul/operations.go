@@ -105,7 +105,7 @@ func (h *Consul) ApplyOperation(ctx context.Context, request adapter.OperationRe
 				for _, service := range operation.Services {
 					svc := strings.TrimSpace(string(service))
 					if len(svc) > 0 {
-						h.Log.Info(fmt.Sprintf("Retreiving endpoint for service %s.", svc))
+						h.Log.Info(fmt.Sprintf("Retrieving endpoint for service %s.", svc))
 
 						endpoint, err1 := mesherykube.GetServiceEndpoint(ctx, kClient.KubeClient, &mesherykube.ServiceOptions{
 							Name:         svc,
