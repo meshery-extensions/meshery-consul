@@ -49,6 +49,12 @@ The adapter provides:
 For more information about the adapter and its capabilities, see the <a href="https://docs.meshery.io/extensions/adapters/consul/">Meshery Adapter for Consul documentation</a>.
 </p>
 
+<h2>Logging</h2>
+
+<p>
+The adapter logs at the <code>info</code> level by default. To log at the <code>debug</code> level, set the environment variable <code>DEBUG=true</code>.
+</p>
+
 
 <p style="clear:both;">
 <h2><a name="contributing"></a><a name="community"></a> <a href="https://slack.meshery.io">Community</a> and <a href="https://docs.meshery.io/project/contributing">Contributing</a></h2>
