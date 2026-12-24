@@ -46,14 +46,21 @@ func init() {
 		os.Exit(1)
 	}
 }
-func main() {
-	logLevel := logrus.InfoLevel
-	if isDebug {
-		logLevel = logrus.DebugLevel
+
+// logLevelForDebug returns the level that the adapter logs at. The level must
+// be set explicitly, because the zero value is logrus.PanicLevel, which drops
+// all other messages, errors included.
+func logLevelForDebug(debug bool) logrus.Level {
+	if debug {
+		return logrus.DebugLevel
 	}
+	return logrus.InfoLevel
+}
+
+func main() {
 	log, err := logger.New(serviceName, logger.Options{
 		Format:   logger.SyslogLogFormat,
-		LogLevel: int(logLevel),
+		LogLevel: int(logLevelForDebug(isDebug)),
 	})
 	if err != nil {
 		fmt.Println("Logger Init Failed", err.Error())
