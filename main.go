@@ -28,6 +28,7 @@ import (
 	"github.com/layer5io/meshery-adapter-library/api/grpc"
 	"github.com/layer5io/meshery-consul/consul"
 	"github.com/layer5io/meshkit/logger"
+	"github.com/sirupsen/logrus"
 )
 
 var (
@@ -46,7 +47,14 @@ func init() {
 	}
 }
 func main() {
-	log, err := logger.New(serviceName, logger.Options{Format: logger.SyslogLogFormat})
+	logLevel := logrus.InfoLevel
+	if isDebug {
+		logLevel = logrus.DebugLevel
+	}
+	log, err := logger.New(serviceName, logger.Options{
+		Format:   logger.SyslogLogFormat,
+		LogLevel: int(logLevel),
+	})
 	if err != nil {
 		fmt.Println("Logger Init Failed", err.Error())
 		os.Exit(1)
