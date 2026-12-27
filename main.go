@@ -28,6 +28,7 @@ import (
 	"github.com/layer5io/meshery-adapter-library/api/grpc"
 	"github.com/layer5io/meshery-consul/consul"
 	"github.com/layer5io/meshkit/logger"
+	"github.com/sirupsen/logrus"
 )
 
 var (
@@ -45,8 +46,22 @@ func init() {
 		os.Exit(1)
 	}
 }
+
+// logLevelForDebug returns the level that the adapter logs at. The level must
+// be set explicitly, because the zero value is logrus.PanicLevel, which drops
+// all other messages, errors included.
+func logLevelForDebug(debug bool) logrus.Level {
+	if debug {
+		return logrus.DebugLevel
+	}
+	return logrus.InfoLevel
+}
+
 func main() {
-	log, err := logger.New(serviceName, logger.Options{Format: logger.SyslogLogFormat})
+	log, err := logger.New(serviceName, logger.Options{
+		Format:   logger.SyslogLogFormat,
+		LogLevel: int(logLevelForDebug(isDebug)),
+	})
 	if err != nil {
 		fmt.Println("Logger Init Failed", err.Error())
 		os.Exit(1)
