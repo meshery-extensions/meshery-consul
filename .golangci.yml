@@ -6,6 +6,10 @@ run:
 linters:
   # errcheck, govet, ineffassign, staticcheck and unused
   default: standard
+  settings:
+    staticcheck:
+      # The defaults of golangci-lint v2, plus ST1005.
+      checks: ["all", "-ST1000", "-ST1003", "-ST1005", "-ST1016", "-ST1020", "-ST1021", "-ST1022"]
   exclusions:
     generated: lax
     # Same default exclusions that golangci-lint v1 applied.
