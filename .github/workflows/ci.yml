@@ -9,16 +9,16 @@ jobs:
     name: lint
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@master
       - uses: actions/setup-go@master
         with:
           go-version-file: go.mod
           cache: true
           cache-dependency-path: go.sum
-      - uses: actions/checkout@master
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@master
+        uses: golangci/golangci-lint-action@v9
         with:
-          version: latest
+          version: v2.16
       - name: Run golangci-lint
         run: make lint
   tidy:
@@ -26,20 +26,19 @@ jobs:
     needs: [lint]
     runs-on: ubuntu-22.04
     steps:
+      - uses: actions/checkout@master
       - name: set up Go
         uses: actions/setup-go@master
         with:
           go-version-file: go.mod
           cache: true
           cache-dependency-path: go.sum
-      - uses: actions/checkout@master
       - name: tidy
         run: make tidy
   codecov:
     # golandci-lint need to be run before codecov and succeed
     needs: [tidy]
     name: Code Coverage
-    if: github.repository == 'meshery/meshery-consul'
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout code
