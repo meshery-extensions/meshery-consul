@@ -16,7 +16,7 @@
     {
         "name": "CONSUL",
         "version": "v1.0.2",
-        "displayName": "CONSUL",
+        "displayName": "Consul",
         "category": {
 			"name": "Cloud Native Network",
 			"metadata": null

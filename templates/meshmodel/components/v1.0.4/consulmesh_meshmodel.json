@@ -14,7 +14,7 @@
     "model": {
         "name": "CONSUL",
         "version": "v1.0.4",
-        "model-displayName": "",
+        "displayName": "Consul",
         "category": {
             "name": "Cloud Native Network",
             "metadata": null
