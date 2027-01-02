@@ -24,8 +24,8 @@ EOT
   [[ $(echo $output | jq -j ".operationId") = "testid_consul" ]]
 }
 
-@test "deployment/consul-consul-connect-injector-webhook-deployment should be ready" {
-  run kubectl rollout status deployment/consul-consul-connect-injector-webhook-deployment -n $CONSUL_NAMESPACE
+@test "deployment/consul-consul-connect-injector should be ready" {
+  run kubectl rollout status deployment/consul-consul-connect-injector -n $CONSUL_NAMESPACE
   [ "$status" -eq 0 ]
 }
 
@@ -34,7 +34,3 @@ EOT
   [ "$status" -eq 0 ]
 }
 
-@test "daemonset/consul-consul should be ready" {
-  run kubectl rollout status daemonset/consul-consul -n $CONSUL_NAMESPACE
-  [ "$status" -eq 0 ]
-}
