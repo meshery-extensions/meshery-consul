@@ -4,10 +4,10 @@ setup() {
     NAMESPACE=consul-e2e-tests
 }
 
-@test "consul 1.8.2 demo deletion should be successful" {
+@test "consul deletion should be successful" {
   DELETE_CONSUL=$(cat <<EOT
 {
-  "opName": "consul_182_demo",
+  "opName": "consul",
   "namespace": "$NAMESPACE",
   "username": "",
   "customBody": "",

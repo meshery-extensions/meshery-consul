@@ -71,7 +71,6 @@ func (h *Consul) ApplyOperation(ctx context.Context, request adapter.OperationRe
 			return err
 		}
 	case config.CustomOperation, // Apply Kubernetes manifests operations
-		config.Consul182DemoOperation,
 		config.HTTPBinOperation,
 		config.ImageHubOperation,
 		config.BookInfoOperation:

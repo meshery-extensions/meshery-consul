@@ -2,10 +2,10 @@ load 'helpers'
 
 setup() {
     CONSUL_NAMESPACE=consul-e2e-tests
-    CONSUL_OP_NAME=consul_191_demo
+    CONSUL_OP_NAME=consul
 }
 
-@test "consul 1.9.1 demo deletion should be successful" {
+@test "consul deletion should be successful" {
   DELETE_CONSUL=$(cat <<EOT
 {
   "opName": "$CONSUL_OP_NAME",
