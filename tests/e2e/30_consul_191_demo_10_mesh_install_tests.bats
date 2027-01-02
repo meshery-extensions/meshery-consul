@@ -2,10 +2,10 @@
 
 setup() {
     CONSUL_NAMESPACE=consul-e2e-tests
-    CONSUL_OP_NAME=consul_191_demo
+    CONSUL_OP_NAME=consul
 }
 
-@test "consul 1.9.1 demo installation should be successful" {
+@test "consul installation should be successful" {
   INSTALL_CONSUL=$(cat <<EOT
 {
   "opName": "$CONSUL_OP_NAME",
@@ -13,7 +13,7 @@ setup() {
   "username": "",
   "customBody": "",
   "deleteOp": false,
-  "operationId": "testid_consul_191_demo"
+  "operationId": "testid_consul"
 }
 EOT
 )
@@ -21,7 +21,7 @@ EOT
   [ "$status" -eq 0 ]
   # This operation returns a JSON map if successful. An error doesn't return a JSON object, unless the implementation in
   # api/grpc/handlers.go:ApplyOperation is changed (see TODO there).
-  [[ $(echo $output | jq -j ".operationId") = "testid_consul_191_demo" ]]
+  [[ $(echo $output | jq -j ".operationId") = "testid_consul" ]]
 }
 
 @test "deployment/consul-consul-connect-injector-webhook-deployment should be ready" {

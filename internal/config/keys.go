@@ -15,12 +15,10 @@
 package config
 
 const (
-	CustomOperation        = "custom"
-	Consul182DemoOperation = "consul_182_demo"
-	Consul191DemoOperation = "consul_191_demo"
-	BookInfoOperation      = "bookinfo"
-	HTTPBinOperation       = "httpbin"
-	ImageHubOperation      = "imagehub"
+	CustomOperation    = "custom"
+	BookInfoOperation  = "bookinfo"
+	HTTPBinOperation   = "httpbin"
+	ImageHubOperation  = "imagehub"
 
 	// Keys in AdditionalProperties of Operation
 	HelmChartRepositoryKey = "helm_chart_repository"
